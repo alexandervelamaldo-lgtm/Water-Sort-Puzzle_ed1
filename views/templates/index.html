@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Sort Puzzle</title>
+
+    <!-- Hoja de estilos (VISTA). url_for genera la ruta a /static -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- ===================== ENCABEZADO ===================== -->
+        <header class="cabecera">
+            <h1 class="titulo">WATER SORT PUZZLE</h1>
+            <p class="subtitulo">Ordena cada tubo con un solo color</p>
+        </header>
+
+        <!-- ===================== PANEL DE INFORMACIÓN ===================== -->
+        <section class="panel-info">
+            <div class="marcador">
+                <span class="marcador-etiqueta">Movimientos</span>
+                <span id="contador-movimientos" class="marcador-valor">0</span>
+            </div>
+
+            <div class="selector-dificultad">
+                <label for="dificultad">Dificultad</label>
+                <select id="dificultad">
+                    {% for d in dificultades %}
+                        <option value="{{ d }}">{{ d | capitalize }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </section>
+
+        <!-- ===================== BOTONES DE ACCIÓN ===================== -->
+        <section class="botonera">
+            <button id="btn-nuevo"      class="btn btn-primario">🎮 Nuevo</button>
+            <button id="btn-reiniciar"  class="btn">🔄 Reiniciar</button>
+            <button id="btn-deshacer"   class="btn">↩️ Deshacer</button>
+            <button id="btn-sugerencia" class="btn">💡 Pista</button>
+            <button id="btn-historial"  class="btn">📜 Historial</button>
+        </section>
+
+        <!-- ===================== TABLERO (TUBOS) ===================== -->
+        <!-- Los tubos se dibujan dinámicamente con JavaScript. -->
+        <main id="tablero" class="tablero"></main>
+
+        <!-- Mensajes cortos (toast) -->
+        <div id="toast" class="toast"></div>
+
+    </div>
+
+    <!-- ===================== MODAL: VICTORIA ===================== -->
+    <div id="modal-victoria" class="modal oculto">
+        <div class="modal-contenido">
+            <h2>🎉 ¡Ganaste!</h2>
+            <p>Resolviste el puzzle en <span id="victoria-movimientos">0</span> movimientos.</p>
+            <button id="btn-jugar-otra" class="btn btn-primario">Jugar otra vez</button>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL: HISTORIAL ===================== -->
+    <div id="modal-historial" class="modal oculto">
+        <div class="modal-contenido">
+            <h2>📜 Historial de movimientos</h2>
+            <ol id="lista-historial" class="lista-historial"></ol>
+            <button id="btn-cerrar-historial" class="btn">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Script principal de la VISTA -->
+    <script src="{{ url_for('static', filename='js/juego.js') }}"></script>
+</body>
+</html>

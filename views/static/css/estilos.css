@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Water Sort Puzzle - Hoja de estilos (VISTA)
+   Estilo inspirado en un juego móvil: fondo degradado, tubos de "vidrio"
+   y colores vivos. Diseño responsive.
+   ========================================================================== */
+
+/* ---------- Variables de color de los líquidos ---------- */
+:root {
+    --c-rojo:     #e74c3c;
+    --c-azul:     #3498db;
+    --c-naranja:  #e67e22;
+    --c-verde:    #2ecc71;
+    --c-morado:   #9b59b6;
+    --c-amarillo: #f1c40f;
+    --c-cian:     #1abc9c;
+    --c-rosa:     #fd79a8;
+    --c-marron:   #8d6e63;
+    --c-lima:     #cddc39;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+    /* Fondo degradado tipo app de juego */
+    background: linear-gradient(160deg, #1e2a4a 0%, #2d1b4e 55%, #1a1033 100%);
+    color: #f5f6fa;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+}
+
+.app {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ---------------------------- Encabezado ---------------------------- */
+.cabecera { text-align: center; margin-top: 6px; }
+
+.titulo {
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffcf33;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.subtitulo { color: #c8c8e0; font-size: 0.95rem; margin-top: 4px; }
+
+/* ------------------------- Panel de información ------------------------- */
+.panel-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 12px 18px;
+    backdrop-filter: blur(6px);
+}
+
+.marcador { display: flex; flex-direction: column; }
+.marcador-etiqueta { font-size: 0.75rem; color: #b9b9d6; text-transform: uppercase; }
+.marcador-valor { font-size: 1.8rem; font-weight: 800; color: #ffcf33; line-height: 1; }
+
+.selector-dificultad { display: flex; flex-direction: column; gap: 4px; text-align: right; }
+.selector-dificultad label { font-size: 0.75rem; color: #b9b9d6; text-transform: uppercase; }
+
+#dificultad {
+    background: #2a2350;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+/* ------------------------------ Botonera ------------------------------ */
+.botonera {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.2s ease;
+}
+.btn:hover  { background: rgba(255, 255, 255, 0.22); }
+.btn:active { transform: scale(0.95); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primario {
+    background: linear-gradient(180deg, #ffd24d, #f0a020);
+    color: #3a2400;
+    border: none;
+}
+.btn-primario:hover { background: linear-gradient(180deg, #ffdd6b, #ffae2e); }
+
+/* ------------------------------- Tablero ------------------------------- */
+.tablero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 18px;
+    padding: 24px 10px;
+    min-height: 220px;
+}
+
+/* ---- Tubo / recipiente (es una PILA visualizada) ---- */
+.tubo {
+    --ancho: 58px;
+    --alto-seg: 42px;
+    width: var(--ancho);
+    /* la altura depende de la capacidad; se fija con variable desde JS */
+    height: calc(var(--alto-seg) * var(--capacidad, 4) + 10px);
+    background: rgba(255, 255, 255, 0.10);
+    border: 3px solid rgba(255, 255, 255, 0.55);
+    border-top: none;
+    /* tubo redondeado abajo, abierto arriba */
+    border-radius: 6px 6px 30px 30px;
+    display: flex;
+    flex-direction: column-reverse;   /* la base abajo: primer elemento abajo */
+    justify-content: flex-start;
+    padding: 5px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s ease;
+    overflow: hidden;
+}
+
+.tubo:hover { transform: translateY(-4px); }
+
+/* Tubo seleccionado (origen elegido): se eleva y resalta */
+.tubo.seleccionado {
+    transform: translateY(-18px);
+    border-color: #ffcf33;
+    box-shadow: 0 0 16px rgba(255, 207, 51, 0.7);
+}
+
+/* Tubo sugerido por la pista: parpadea */
+.tubo.sugerido-origen,
+.tubo.sugerido-destino {
+    animation: parpadeo 0.7s ease-in-out 4;
+}
+@keyframes parpadeo {
+    0%, 100% { box-shadow: 0 0 0 rgba(46, 204, 113, 0); border-color: rgba(255,255,255,0.55); }
+    50%      { box-shadow: 0 0 18px rgba(46, 204, 113, 0.9); border-color: #2ecc71; }
+}
+
+/* Tubo ya resuelto (lleno de un color): leve brillo */
+.tubo.completo { box-shadow: 0 0 14px rgba(255, 255, 255, 0.35); }
+
+/* ---- Segmento de líquido (cada elemento de la PILA) ---- */
+.segmento {
+    height: var(--alto-seg);
+    border-radius: 4px;
+    margin: 2px 0;
+    box-shadow: inset 0 -6px 8px rgba(0, 0, 0, 0.25),
+                inset 0 4px 6px rgba(255, 255, 255, 0.25);
+}
+
+/* Animación al "caer" un líquido recién vertido */
+.segmento.nuevo { animation: caer 0.32s ease-out; }
+@keyframes caer {
+    0%   { transform: translateY(-130%); opacity: 0.2; }
+    70%  { transform: translateY(8%); }
+    100% { transform: translateY(0);   opacity: 1; }
+}
+
+/* Colores de los líquidos (coinciden con los nombres del back-end) */
+.color-rojo     { background: var(--c-rojo); }
+.color-azul     { background: var(--c-azul); }
+.color-naranja  { background: var(--c-naranja); }
+.color-verde    { background: var(--c-verde); }
+.color-morado   { background: var(--c-morado); }
+.color-amarillo { background: var(--c-amarillo); }
+.color-cian     { background: var(--c-cian); }
+.color-rosa     { background: var(--c-rosa); }
+.color-marron   { background: var(--c-marron); }
+.color-lima     { background: var(--c-lima); }
+
+/* -------------------------------- Toast -------------------------------- */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120%);
+    background: rgba(0, 0, 0, 0.82);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    z-index: 50;
+}
+.toast.visible { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* -------------------------------- Modales -------------------------------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 16px;
+}
+.modal.oculto { display: none; }
+
+.modal-contenido {
+    background: linear-gradient(160deg, #2d2658, #1d1640);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 28px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.modal-contenido h2 { margin-bottom: 14px; color: #ffcf33; }
+.modal-contenido p  { margin-bottom: 18px; color: #d8d8ee; }
+
+/* Lista del historial */
+.lista-historial {
+    text-align: left;
+    max-height: 320px;
+    overflow-y: auto;
+    margin: 0 0 18px 0;
+    padding-left: 22px;
+}
+.lista-historial li { padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.12); }
+.lista-historial .vacio { list-style: none; margin-left: -22px; color: #b0b0cf; }
+
+/* ----------------------------- Responsive ----------------------------- */
+@media (max-width: 480px) {
+    .tubo { --ancho: 48px; --alto-seg: 36px; }
+    .tablero { gap: 12px; }
+    .btn { padding: 9px 12px; font-size: 0.85rem; }
+}
